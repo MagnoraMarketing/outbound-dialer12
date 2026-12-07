@@ -36,11 +36,11 @@ export async function GET() {
   checks.push({ key: "env_service", label: "Serveradgang til databasen", ok: env("SUPABASE_SERVICE_ROLE_KEY"), required: true,
     fix: "Tilføj SUPABASE_SERVICE_ROLE_KEY i Vercel → Settings → Environment Variables og redeploy." });
   checks.push({ key: "env_telnyx", label: "Telefoni-API-nøgle", ok: env("TELNYX_API_KEY"), required: true,
-    fix: "Telefoniens API-nøgle mangler i serveropsætningen. Kontakt Nordcall-support." });
+    fix: "Telefoniens API-nøgle mangler i serveropsætningen. Kontakt Magnora Outbound-support." });
   checks.push({ key: "env_webrtc", label: "Headset-forbindelse (WebRTC)", ok: env("TELNYX_WEBRTC_CONNECTION_ID"), required: true,
-    fix: "Headset-forbindelsen mangler i serveropsætningen. Kontakt Nordcall-support." });
+    fix: "Headset-forbindelsen mangler i serveropsætningen. Kontakt Magnora Outbound-support." });
   checks.push({ key: "env_webhook", label: "Nøgle til opkaldsstatus (webhook)", ok: env("TELNYX_PUBLIC_KEY"), required: false,
-    fix: "Nøglen til opkaldsstatus mangler, så status og varighed opdateres ikke automatisk. Kontakt Nordcall-support." });
+    fix: "Nøglen til opkaldsstatus mangler, så status og varighed opdateres ikke automatisk. Kontakt Magnora Outbound-support." });
   checks.push({ key: "env_email", label: "E-mail efter samtale (Resend)", ok: env("RESEND_API_KEY") && env("EMAIL_FROM"), required: false,
     fix: "Tilføj RESEND_API_KEY og EMAIL_FROM i Vercel. Uden dem åbnes mailen i sælgerens eget mailprogram." });
 
@@ -74,16 +74,16 @@ export async function GET() {
     };
     const connection = await telnyxGet(`/credential_connections/${encodeURIComponent(process.env.TELNYX_WEBRTC_CONNECTION_ID!.trim())}`);
     checks.push({ key: "telnyx_connection", label: "Telefonien accepterer nøgle og headset-forbindelse", ok: Boolean(connection), required: true,
-      fix: "Telefoniens nøgle eller headset-forbindelse blev ikke accepteret. Kontakt Nordcall-support." });
+      fix: "Telefoniens nøgle eller headset-forbindelse blev ikke accepteret. Kontakt Magnora Outbound-support." });
     if (connection) {
       // Without an Outbound Voice Profile allowing Denmark, Telnyx drops every outbound call right after it starts.
       const profileId = (connection.outbound as { outbound_voice_profile_id?: string | null } | undefined)?.outbound_voice_profile_id;
       const voiceProfile = profileId ? await telnyxGet(`/outbound_voice_profiles/${encodeURIComponent(profileId)}`) : null;
       const destinations = Array.isArray(voiceProfile?.whitelisted_destinations) ? voiceProfile.whitelisted_destinations as string[] : [];
       checks.push({ key: "telnyx_outbound_profile", label: "Headset-forbindelsen må ringe ud", ok: Boolean(voiceProfile) && voiceProfile?.enabled !== false, required: true,
-        fix: "Headset-forbindelsen har ingen profil til udgående opkald. Kontakt Nordcall-support." });
+        fix: "Headset-forbindelsen har ingen profil til udgående opkald. Kontakt Magnora Outbound-support." });
       checks.push({ key: "telnyx_outbound_dk", label: "Udgående opkald til Danmark er tilladt", ok: destinations.includes("DK"), required: true,
-        fix: "Udgående opkald til Danmark er ikke slået til for headset-forbindelsen. Kontakt Nordcall-support." });
+        fix: "Udgående opkald til Danmark er ikke slået til for headset-forbindelsen. Kontakt Magnora Outbound-support." });
     }
   }
 

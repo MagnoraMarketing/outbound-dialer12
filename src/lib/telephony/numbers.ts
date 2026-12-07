@@ -44,7 +44,7 @@ export async function listProviderNumbers(): Promise<ProviderNumber[]> {
     } | null;
     if (!response.ok) {
       console.error("Phone number list request failed", response.status, payload);
-      throw new Error(`Telefonien kunne ikke liste numre (HTTP ${response.status}). Kontakt Nordcall-support.`);
+      throw new Error(`Telefonien kunne ikke liste numre (HTTP ${response.status}). Kontakt Magnora Outbound-support.`);
     }
     for (const row of payload?.data ?? []) {
       if (row.id && row.phone_number) {

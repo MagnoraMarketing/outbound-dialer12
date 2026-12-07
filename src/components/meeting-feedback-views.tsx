@@ -39,7 +39,7 @@ export function SellerFeedbackPanel({ meetings, onOpenMeetings }: {
       || (b.feedback?.updated_at ?? b.meeting_at).localeCompare(a.feedback?.updated_at ?? a.meeting_at))
     .slice(0, 5);
   return <section className="panel fb-panel">
-    <div className="panel-heading"><div><span className="panel-eyebrow">PARTNERNES STATUS</span><h2>Feedback på dine møder {unseen > 0 && <span className="fb-new-count">{unseen} ny{unseen === 1 ? "" : "e"}</span>}</h2></div>
+    <div className="panel-heading"><div><span className="panel-eyebrow">STATUS FRA KUNDE-APPEN</span><h2>Feedback på dine møder {unseen > 0 && <span className="fb-new-count">{unseen} ny{unseen === 1 ? "" : "e"}</span>}</h2></div>
       <button className="text-button" onClick={onOpenMeetings}>Se alle møder <ArrowRight size={14} /></button></div>
     <div className="fb-counts">{counts.map(([state, value]) => <span key={state} className={`fb-badge fb-${state}`}>{meetingStateLabels[state]} · {value}</span>)}</div>
     <div className="fb-recent">{recent.map((meeting) => <div key={meeting.id} className={`fb-recent-row ${meeting.feedback?.unseen ? "fb-recent-unseen" : ""}`}>

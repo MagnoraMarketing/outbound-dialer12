@@ -4,11 +4,11 @@ import "./globals.css";
 import { siteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  title: "Nordcall — B2B salg, der føles enkelt",
+  title: "Magnora Outbound — B2B salg, der føles enkelt",
   description: "Dansk CRM og outbound dialer til professionelle B2B-salgsteams.",
   metadataBase: new URL(siteUrl()),
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "Nordcall", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Magnora Outbound", statusBarStyle: "default" },
   icons: { icon: "/app-icon/192.png", apple: "/app-icon/180.png" },
 };
 

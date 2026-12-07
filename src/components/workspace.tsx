@@ -509,7 +509,7 @@ export function Workspace({ configured, adminEntry = false }: { configured: bool
           window.location.href = "/kunde";
           return;
         }
-        setAuthError("Din konto er bekræftet, men Nordcall-profilen mangler. Opret en Nordcall-konto eller kontakt administratoren.");
+        setAuthError("Din konto er bekræftet, men Magnora Outbound-profilen mangler. Opret en Magnora Outbound-konto eller kontakt administratoren.");
       }
       setAuthLoading(false);
     };
@@ -764,7 +764,7 @@ export function Workspace({ configured, adminEntry = false }: { configured: bool
     callAnsweredRef.current = false;
     callEndedRef.current = false;
     if (!navigator.mediaDevices?.getUserMedia) {
-      throw new Error("Denne browser kan ikke bruge mikrofonen. Åbn Nordcall via HTTPS i en understøttet browser.");
+      throw new Error("Denne browser kan ikke bruge mikrofonen. Åbn Magnora Outbound via HTTPS i en understøttet browser.");
     }
     if (profile?.call_recording_enabled && !window.MediaRecorder) {
       throw new Error("Denne browser understøtter ikke samtaleoptagelse. Brug Chrome eller Edge, eller bed administratoren om hjælp.");
@@ -865,7 +865,7 @@ export function Workspace({ configured, adminEntry = false }: { configured: bool
         } else {
           const { error: teamError } = await supabase.rpc("create_team_for_current_user", { team_name: teamName });
           if (teamError) throw teamError;
-          setAuthMessage("Dit team er oprettet — velkommen til Nordcall.");
+          setAuthMessage("Dit team er oprettet — velkommen til Magnora Outbound.");
           setUser(data.user);
         }
       } else {
@@ -1559,7 +1559,7 @@ export function Workspace({ configured, adminEntry = false }: { configured: bool
             <>
               <div className="auth-heading">
                 <span className="eyebrow">{authMode === "signup" ? "DIT NÆSTE SALG STARTER HER" : authMode === "forgot" ? "KONTOGENDANNELSE" : adminEntry ? "SIKKER ADMINISTRATORADGANG" : "VELKOMMEN TILBAGE"}</span>
-                <h1>{authMode === "signup" ? "Opret dit salgsteam" : authMode === "forgot" ? "Nulstil adgangskode" : adminEntry ? "Administratorlogin" : "Log ind på Nordcall"}</h1>
+                <h1>{authMode === "signup" ? "Opret dit salgsteam" : authMode === "forgot" ? "Nulstil adgangskode" : adminEntry ? "Administratorlogin" : "Log ind på Magnora Outbound"}</h1>
                 <p>{authMode === "signup" ? "Start med en sikker arbejdsplads til dit team." : authMode === "forgot" ? "Vi sender et sikkert link til din e-mailadresse." : adminEntry ? "Log ind med en administrator konto." : "Dit team venter på dig."}</p>
               </div>
               <form className="auth-form" onSubmit={submitAuth}>
@@ -1578,17 +1578,17 @@ export function Workspace({ configured, adminEntry = false }: { configured: bool
                 <button className="button button-primary button-wide" disabled={authBusy}>{authBusy ? "Et øjeblik …" : authMode === "signup" ? "Opret team" : authMode === "forgot" ? "Send nulstillingslink" : "Log ind"} <ArrowRight size={16} /></button>
               </form>
               {!adminEntry && (authMode === "login" || authMode === "signup")
-                ? <div className="auth-switch">{authMode === "login" ? "Nyt på Nordcall?" : "Har du allerede en konto?"}
+                ? <div className="auth-switch">{authMode === "login" ? "Nyt på Magnora Outbound?" : "Har du allerede en konto?"}
                   <button onClick={() => { setAuthMode(authMode === "login" ? "signup" : "login"); setAuthError(""); setAuthMessage(""); }}>{authMode === "login" ? "Opret et team" : "Log ind"}</button>
                 </div>
                 : adminEntry ? <div className="auth-switch"><button onClick={() => { window.location.href = "/"; }}>Brugerlogin</button></div> : null}
               <div className="auth-privacy"><CheckCircle2 size={15} /> Data forbliver under dit teams adgangskontrol</div>
               {authMode === "login" && <div className="auth-app">
-                <Image className="auth-app-qr" src="/app-qr" alt="QR-kode til Nordcall-appen" width={88} height={88} unoptimized />
+                <Image className="auth-app-qr" src="/app-qr" alt="QR-kode til Magnora Outbound-appen" width={88} height={88} unoptimized />
                 <div className="auth-app-copy">
                   <strong>Hent appen på mobilen</strong>
-                  <p className="auth-app-desktop">Scan koden med telefonens kamera, og føj Nordcall til hjemmeskærmen.</p>
-                  <p className="auth-app-mobile">Føj Nordcall til hjemmeskærmen, så du har dialeren lige ved hånden.</p>
+                  <p className="auth-app-desktop">Scan koden med telefonens kamera, og føj Magnora Outbound til hjemmeskærmen.</p>
+                  <p className="auth-app-mobile">Føj Magnora Outbound til hjemmeskærmen, så du har dialeren lige ved hånden.</p>
                   <InstallAppButton serviceWorker="/app-sw.js" scope="/" />
                 </div>
               </div>}
@@ -1617,7 +1617,7 @@ export function Workspace({ configured, adminEntry = false }: { configured: bool
       <aside className={`sidebar ${mobileNav ? "sidebar-open" : ""}`}>
         <div className="sidebar-brand"><Brand compact /></div>
         <div className="workspace-switch">
-          <div className="workspace-mark">{initials(profile.full_name || "Nordcall")}</div>
+          <div className="workspace-mark">{initials(profile.full_name || "Magnora Outbound")}</div>
           <div className="workspace-copy"><strong>{profile.full_name ? `${profile.full_name.split(" ")[0]}s team` : "Dit salgsteam"}</strong><span>{friendlyRole(profile.role)}</span></div>
           <ChevronDown size={15} />
         </div>
@@ -1689,7 +1689,8 @@ export function Workspace({ configured, adminEntry = false }: { configured: bool
             data={dashboard} loading={loading} name={greeting} role={profile.role} userId={user.id}
             budgets={budgetReport} setPage={setPage} onNewLead={() => void openLeadModal()}
           />}
-          {page === "dashboard" && profile.role !== "admin" && <SellerFeedbackPanel meetings={meetings.filter((meeting) => meeting.user_id === user.id)} onOpenMeetings={() => setPage("meetings")} />}
+          {/* Every user, admins and freelancers included, sees the customer-app status of their own meetings. */}
+          {page === "dashboard" && <SellerFeedbackPanel meetings={meetings.filter((meeting) => meeting.user_id === user.id)} onOpenMeetings={() => setPage("meetings")} />}
           {page === "budget" && <BudgetView
             report={budgetReport} loading={loading} userId={user.id} role={profile.role}
             onSave={saveBudget} onReset={resetBudget} onRecord={recordBudgetEvent}
@@ -1857,7 +1858,7 @@ export function Workspace({ configured, adminEntry = false }: { configured: bool
 }
 
 function Brand({ compact = false }: { compact?: boolean }) {
-  return <div className={`brand ${compact ? "brand-compact" : ""}`}><span className="brand-mark"><span /><span /><span /></span><span className="brand-name">nordcall<span>.</span></span></div>;
+  return <div className={`brand ${compact ? "brand-compact" : ""}`}><span className="brand-mark"><span /><span /><span /></span><span className="brand-name">magnora<span>outbound</span></span></div>;
 }
 
 function DashboardView({ data, loading, name, role, userId, budgets, setPage, onNewLead }: {
@@ -2362,7 +2363,7 @@ function DialerView({ lead, queueCount, queueStats, loading, leadListsLoading, c
     ["Medarbejdere", lead.employee_count === null || lead.employee_count === undefined ? "" : lead.employee_count.toLocaleString("da-DK")],
   ] satisfies [string, string][]).filter(([, value]) => Boolean(value)) : [];
   return <div className="view dialer-view">
-    <div className="dialer-title"><div><span className="eyebrow">DIN NÆSTE GODE SAMTALE</span><h1>Opkald</h1><p>Fokus på relationen. Nordcall klarer resten.</p></div>
+    <div className="dialer-title"><div><span className="eyebrow">DIN NÆSTE GODE SAMTALE</span><h1>Opkald</h1><p>Fokus på relationen. Magnora Outbound klarer resten.</p></div>
       <div className="queue-chip"><span className="queue-pulse" /> {queueCount} leads i kø <button aria-label="Hent opkaldskø" onClick={onRefresh}><ArrowDown size={14} /></button></div>
     </div>
     <div className="campaign-selectors panel">
@@ -2681,7 +2682,7 @@ function MessagesView({ messages, loading, userId, role, campaigns, leadLists, o
       {unread > 0 && <span className="secure-tag"><Bell size={14} /> {unread} ulæste</span>}
     </div>
     {role === "admin" && <section className="panel message-composer">
-      <div className="panel-heading"><div><span className="panel-eyebrow">HURTIG BESKED</span><h2>Send en opdatering</h2><p>Modtagerne får beskeden i Nordcall, også næste gang de logger ind.</p></div><MessageSquareText size={18} className="heading-muted" /></div>
+      <div className="panel-heading"><div><span className="panel-eyebrow">HURTIG BESKED</span><h2>Send en opdatering</h2><p>Modtagerne får beskeden i Magnora Outbound, også næste gang de logger ind.</p></div><MessageSquareText size={18} className="heading-muted" /></div>
       <form onSubmit={(event) => void submit(event)}>
         <label>Send til<select value={scope} onChange={(event) => setScope(event.target.value)}>
           <option value="team">Hele teamet</option><option value="campaign">Brugere på en kampagne</option><option value="lead_list">Brugere på en leadliste</option>
@@ -2790,14 +2791,14 @@ function SettingsView({ user, profile, onChangePassword }: { user: User; profile
   return <div className="view">
     <div className="page-heading"><div><span className="eyebrow">GODT AT HAVE STYR PÅ</span><h1>Indstillinger</h1><p>Din konto og de vigtigste oplysninger samlet ét sted.</p></div></div>
     <div className="settings-grid"><section className="panel settings-panel"><div className="panel-heading"><div><span className="panel-eyebrow">DIN KONTO</span><h2>Profil</h2></div><Users size={17} className="heading-muted" /></div>
-      <div className="settings-profile"><div className="avatar avatar-0">{initials(profile.full_name || user.email || "S")}</div><div><strong>{profile.full_name || "Nordcall-bruger"}</strong><span>{user.email}</span></div></div>
+      <div className="settings-profile"><div className="avatar avatar-0">{initials(profile.full_name || user.email || "S")}</div><div><strong>{profile.full_name || "Magnora Outbound-bruger"}</strong><span>{user.email}</span></div></div>
       <SettingLine label="Din rolle" value={friendlyRole(profile.role)} /><SettingLine label="Team" value={profile.team_id ? "Aktivt team" : "Intet team"} />
       {isAdmin && <SettingLine label="Loginmetode" value="E-mail og adgangskode" />}
       <PasswordForm onChangePassword={onChangePassword} />
       <div className="settings-callout"><CheckCircle2 size={16} /><p>{isAdmin ? "Adgangskoder og sessioner håndteres sikkert af Supabase Auth." : "Kampagner, ringelister og telefonnummer sættes op af din administrator."} Kontakt din administrator for rolleændringer.</p></div>
     </section>
     {isAdmin ? <section className="panel settings-panel"><div className="panel-heading"><div><span className="panel-eyebrow">TELEFONI</span><h2>Opkaldsopsætning</h2></div><Phone size={16} className="heading-muted" /></div>
-      <SettingLine label="Telefoni" value="Nordcall (indbygget)" /><SettingLine label="Forbindelse" value="Serverkonfigureret" /><SettingLine label="Dine opkald optages" value={profile.call_recording_enabled ? "Ja" : "Nej"} />
+      <SettingLine label="Telefoni" value="Magnora Outbound (indbygget)" /><SettingLine label="Forbindelse" value="Serverkonfigureret" /><SettingLine label="Dine opkald optages" value={profile.call_recording_enabled ? "Ja" : "Nej"} />
       <div className="settings-callout settings-warning"><CircleHelp size={16} /><p>Optagelse aktiveres kun af en administrator pr. bruger. Informér deltagerne, og afklar samtykke, formål og opbevaring før optagelse aktiveres.</p></div>
     </section> : <section className="panel settings-panel"><div className="panel-heading"><div><span className="panel-eyebrow">DINE OPKALD</span><h2>Klar til at ringe</h2></div><Headphones size={16} className="heading-muted" /></div>
       <SettingLine label="Dine opkald optages" value={profile.call_recording_enabled ? "Ja – informér kunden ved opkaldets start" : "Nej"} />
