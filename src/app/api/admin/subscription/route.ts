@@ -3,7 +3,7 @@ import { apiError } from "@/lib/http";
 import { requireAdmin } from "@/lib/admin-context";
 
 const PLAN_LABELS: Record<string, string> = {
-  trial: "Gratis prøve", minutes_1000: "Outbound 1.000", minutes_2000: "Outbound 2.000", internal: "Intern",
+  trial: "Gratis prøve", minutes_1000: "Freelance Starter", minutes_2000: "Freelance Professional", internal: "Intern",
 };
 const AIBOOKING_URL = process.env.AIBOOKING_OUTBOUND_URL ?? "https://aibooking.dk";
 

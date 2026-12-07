@@ -50,7 +50,7 @@ export function SubscriptionView() {
         </dl>
         {!internal && <a className="button button-secondary" href={data.manage_url} target="_blank" rel="noreferrer">
           {sub && sub.plan !== "trial" ? "Skift eller opsig pakke" : "Vælg pakke"} <ExternalLink size={14} /></a>}
-        {!internal && <p className="fb-muted">Pakker: 1.000 min. for 500 kr./md. eller 2.000 min. for 800 kr./md. Prøv gratis med 10 min. i 7 dage.</p>}
+        {!internal && <p className="fb-muted">Pakker: Freelance Starter med 1.000 min. for 500 kr./md. eller Freelance Professional med 2.000 min. for 800 kr./md. Prøv gratis i 7 dage med 10 testminutter.</p>}
       </section>
       <section className="panel sub-card">
         <span className="panel-eyebrow">FORBRUG</span>

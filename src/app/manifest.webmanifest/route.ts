@@ -1,4 +1,4 @@
-// Web app manifest so sellers can install Nordcall ("Hent app") on their phone or desktop.
+// Web app manifest so sellers can install Magnora Outbound ("Hent app") on their phone or desktop.
 // The customer portal has its own manifest under /kunde.
 export function GET() {
   return Response.json({
