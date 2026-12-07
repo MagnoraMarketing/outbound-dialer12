@@ -3,8 +3,8 @@
 export function GET() {
   return Response.json({
     id: "/",
-    name: "Nordcall",
-    short_name: "Nordcall",
+    name: "Magnora Outbound",
+    short_name: "Magnora",
     description: "Dansk CRM og outbound dialer til B2B-salgsteams.",
     lang: "da",
     start_url: "/",

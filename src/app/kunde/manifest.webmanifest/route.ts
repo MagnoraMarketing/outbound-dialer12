@@ -2,7 +2,7 @@
 export function GET() {
   return Response.json({
     id: "/kunde",
-    name: "Nordcall Kundeportal",
+    name: "Magnora Outbound Kundeportal",
     short_name: "Kundeportal",
     description: "Se bookede møder og giv status efter hvert møde.",
     lang: "da",

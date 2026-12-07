@@ -30,7 +30,7 @@ export async function resolveCallerNumber(admin: AdminClient, teamId: string, ca
 // Active numbers on the telephony account, for the admin number picker.
 export async function listProviderNumbers(): Promise<ProviderNumber[]> {
   const apiKey = process.env.TELNYX_API_KEY;
-  if (!apiKey) throw new Error("TELNYX_API_KEY mangler på serveren.");
+  if (!apiKey) throw new Error("Telefonien er ikke konfigureret på serveren.");
   const numbers: ProviderNumber[] = [];
   for (let page = 1; page <= 10; page += 1) {
     const response = await fetch(`https://api.telnyx.com/v2/phone_numbers?page[number]=${page}&page[size]=250`, {
@@ -44,7 +44,7 @@ export async function listProviderNumbers(): Promise<ProviderNumber[]> {
     } | null;
     if (!response.ok) {
       console.error("Phone number list request failed", response.status, payload);
-      throw new Error(`Telnyx kunne ikke liste numre (HTTP ${response.status}). Kontrollér API-nøglens rettigheder.`);
+      throw new Error(`Telefonien kunne ikke liste numre (HTTP ${response.status}). Kontakt Magnora Outbound-support.`);
     }
     for (const row of payload?.data ?? []) {
       if (row.id && row.phone_number) {

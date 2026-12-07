@@ -42,7 +42,7 @@ function formatTime(value: string) {
 }
 
 function Brand() {
-  return <div className="brand"><span className="brand-mark"><span /><span /><span /></span><span className="brand-name">nordcall<span>.</span></span></div>;
+  return <div className="brand"><span className="brand-mark"><span /><span /><span /></span><span className="brand-name">magnora<span>outbound</span></span></div>;
 }
 
 export function CustomerPortal() {
@@ -209,7 +209,7 @@ export function CustomerPortal() {
       </form>}
       <div className="auth-privacy"><CheckCircle2 size={15} /> Du ser kun møder fra dine egne kampagner</div>
       <div className="cp-auth-install"><InstallAppButton serviceWorker="/kunde-sw.js" scope="/kunde" /></div>
-    </div><div className="auth-caption">Kundeportal for Nordcall.</div></div>;
+    </div><div className="auth-caption">Kundeportal for Magnora Outbound.</div></div>;
   }
 
   if (noAccess) {

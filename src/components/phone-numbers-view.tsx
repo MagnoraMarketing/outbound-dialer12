@@ -121,7 +121,7 @@ export function PhoneNumbersView() {
             {state.data.length > 0 && <optgroup label="Teamets numre">
               {state.data.map((number) => <option key={number.id} value={number.id}>{number.number}{number.label ? ` · ${number.label}` : ""}</option>)}
             </optgroup>}
-            {state.provider.numbers.some((number) => !added.has(number.phone_number) && number.status === "active") && <optgroup label="Købt i Telnyx">
+            {state.provider.numbers.some((number) => !added.has(number.phone_number) && number.status === "active") && <optgroup label="Tilgængelige numre på kontoen">
               {state.provider.numbers.filter((number) => !added.has(number.phone_number) && number.status === "active").map((number) =>
                 <option key={number.id} value={`provider:${number.id}`}>{number.phone_number}</option>)}
             </optgroup>}

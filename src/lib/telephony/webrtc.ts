@@ -16,7 +16,7 @@ function getTelnyxConfig() {
   const apiKey = process.env.TELNYX_API_KEY;
   const connectionId = process.env.TELNYX_WEBRTC_CONNECTION_ID;
   if (!apiKey || !connectionId) {
-    throw new Error("Telnyx WebRTC mangler TELNYX_API_KEY eller TELNYX_WEBRTC_CONNECTION_ID.");
+    throw new Error("Headset-forbindelsen er ikke konfigureret på serveren.");
   }
   return { apiKey, connectionId };
 }
@@ -41,12 +41,12 @@ async function telnyxRequest(path: string, apiKey: string, body?: Record<string,
       // The access-token endpoint answers with the bare JWT as text/plain.
       if (response.ok && /^[\w-]+\.[\w-]+\.[\w-]+$/.test(text)) return { token: text } as TelnyxPayload;
       console.error("Telnyx returned a non-JSON response", response.status, text.slice(0, 200));
-      throw new Error(`Telnyx returnerede et ugyldigt svar (HTTP ${response.status}).`);
+      throw new Error(`Telefonien returnerede et ugyldigt svar (HTTP ${response.status}).`);
     }
   }
   if (!response.ok) {
     console.error("Telnyx WebRTC API request failed", response.status, payload);
-    throw new Error(`Telnyx kunne ikke behandle WebRTC-anmodningen (HTTP ${response.status}).`);
+    throw new Error(`Telefonien kunne ikke behandle headset-anmodningen (HTTP ${response.status}).`);
   }
   return payload;
 }
@@ -62,7 +62,7 @@ async function getOrCreateCredential(userId: string, teamId: string) {
     .maybeSingle();
   if (lookupError) {
     console.error("Telnyx WebRTC credential lookup failed", lookupError.message);
-    throw new Error("Brugerens Telnyx-forbindelse kunne ikke indlæses.");
+    throw new Error("Brugerens headset-forbindelse kunne ikke indlæses.");
   }
   if (existing?.credential_id) return existing.credential_id;
 
@@ -73,7 +73,7 @@ async function getOrCreateCredential(userId: string, teamId: string) {
   const credentialId = typeof payload?.data === "object" ? payload.data?.id : payload?.id;
   if (!credentialId) {
     console.error("Telnyx credential response did not include a credential ID");
-    throw new Error("Telnyx oprettede ikke en brugerforbindelse.");
+    throw new Error("Telefonien oprettede ikke en brugerforbindelse.");
   }
 
   const { error: insertError } = await admin.from("telnyx_webrtc_credentials").insert({
@@ -83,7 +83,7 @@ async function getOrCreateCredential(userId: string, teamId: string) {
   });
   if (insertError) {
     console.error("Telnyx WebRTC credential could not be saved", insertError.message);
-    throw new Error("Brugerens Telnyx-forbindelse kunne ikke gemmes.");
+    throw new Error("Brugerens headset-forbindelse kunne ikke gemmes.");
   }
   return credentialId;
 }
@@ -102,7 +102,7 @@ export async function createWebRtcToken(userId: string, teamId: string) {
       : payload?.token ?? payload?.jwt;
   if (!token) {
     console.error("Telnyx token response did not include a JWT");
-    throw new Error("Telnyx returnerede ikke et gyldigt login-token.");
+    throw new Error("Telefonien returnerede ikke et gyldigt login-token.");
   }
   return { token };
 }

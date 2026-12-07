@@ -4,7 +4,7 @@ export class TelnyxProvider implements TelephonyProvider {
   private readonly apiKey = process.env.TELNYX_API_KEY;
 
   private get headers() {
-    if (!this.apiKey) throw new Error("Telnyx API key is not configured.");
+    if (!this.apiKey) throw new Error("Telephony API key is not configured.");
     return {
       Authorization: `Bearer ${this.apiKey}`,
       "Content-Type": "application/json",
