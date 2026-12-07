@@ -1,75 +1,70 @@
-# Nordcall
+# Magnora Outbound
 
-**The outbound sales workspace that turns every call into progress.**
+**Salgsplatformen, der gør hvert opkald til fremdrift.**
 
-Nordcall brings everything a B2B sales team needs into one calm, focused place: call lists, campaigns, meetings, partner feedback and motivation. Sellers spend their time talking to customers, not juggling tools, and managers see exactly what is happening, campaign by campaign.
+Magnora Outbound samler alt, hvad et B2B-salgsteam har brug for, ét sted: ringelister, kampagner, møder, feedback fra kunderne og motivation. Sælgerne bruger tiden på at tale med kunder, og lederne kan følge med i, hvad der sker i hver kampagne.
 
----
-
-## Why Nordcall
-
-- **More conversations, less admin.** Sellers open their queue and start calling. Every outcome, note and follow-up is captured in seconds.
-- **Built for teams.** Administrators set up campaigns, lead lists, numbers and permissions once, and every seller gets exactly what they need.
-- **Closed loop with your clients.** Partners see the meetings booked for them and rate them, so sellers learn what a great meeting looks like.
-- **Motivation built in.** Goals, progress and friendly competition keep the energy high all day.
-
-## Features
-
-### Calling that just works
-- Call straight from the browser with a headset, no extra software.
-- A focused call queue per campaign and lead list, plus a dialpad for one-off numbers.
-- Log outcomes, notes, callbacks and meetings in the flow of the call.
-- Every campaign calls from its own dedicated number, chosen by the administrator.
-- Full call history with optional, admin-controlled call recording.
-
-### Campaigns and leads
-- Create campaigns and import lead lists from a spreadsheet in a few clicks.
-- Duplicates and invalid numbers are filtered out automatically.
-- Create a campaign for a partner and upload its leads in one flow.
-- Admins decide which campaigns and lists each seller can reach, or give full access by default.
-
-### Meetings and partner feedback
-- Book meetings directly from a call.
-- Partners get their own portal with a calendar of every meeting booked for them.
-- After each meeting the partner rates it (*good*, *less good* or *not qualified*) and leaves a note the seller can see.
-- Friendly reminders when feedback is overdue, and a full overview for administrators.
-
-### Goals, budgets and earnings
-- Weekly and monthly targets for meetings and sales, per seller and per campaign.
-- Live progress on every seller's dashboard.
-- Register sales and upsells; administrators approve earnings with one click.
-- Transparent monthly overview of what each seller has earned.
-
-### Motivation and fun
-- **Magnora Empire:** a business-tycoon game where real, approved results grow a virtual company. Buy offices, level up, complete missions and unlock the Magnora Market to trade with colleagues.
-- **WhoIsTheBest:** a quick game for short breaks, with a shared team leaderboard and a champion to beat.
-- Team-wide celebrations when someone reaches a big milestone.
-
-### Built for administrators
-- One admin front page for the team, campaigns, numbers, partners, feedback and earnings.
-- Invite colleagues in seconds and switch between the admin view and the seller view.
-- Messages to the whole team, a campaign or a single lead list.
-- Clear subscription overview with talk minutes used per period.
-
-### Private and secure
-- Every team's data is private to that team.
-- Sellers and partners only ever see what is relevant to them.
-- Sensitive actions are restricted to administrators and recorded in an audit trail.
+Udviklet af [magnoramarketing.dk](https://magnoramarketing.dk) · Læs mere og prøv platformen på [magnora-outbound.dk](https://magnora-outbound.dk).
 
 ---
 
-## Plans
+## Derfor Magnora Outbound
 
-Nordcall is available as an add-on to AIbooking:
+- **Flere samtaler, mindre administration.** Sælgeren åbner sin kø og begynder at ringe. Resultat, noter og opfølgning gemmes på få sekunder.
+- **Bygget til teams.** Administratoren sætter kampagner, lister, numre og rettigheder op én gang, og hver sælger får præcis det, de skal bruge.
+- **Kunderne er med hele vejen.** Kunderne ser de møder, der er booket til dem, og giver status på hvert møde. Sælgerne kan se feedbacken og lære af den.
+- **Indbygget motivation.** Mål, fremdrift og venskabelig konkurrence holder energien oppe hele dagen.
 
-| Plan | Talk time | Price |
-|---|---|---|
-| Free trial | 10 minutes for 7 days | Free, no card needed |
-| Outbound 1,000 | 1,000 minutes per month | 500 DKK / month |
-| Outbound 2,000 | 2,000 minutes per month | 800 DKK / month |
+## Funktioner
+
+### Opkald, der bare virker
+- Ring direkte fra browseren med et headset. Der skal ikke installeres noget.
+- En kø pr. kampagne og liste, hvor næste lead står klar, plus et tastatur til enkelte numre.
+- Gem resultat, noter, callbacks og møder, mens samtalen er i gang.
+- Hver kampagne ringer fra sit eget nummer, som administratoren vælger.
+- Fuld opkaldshistorik. Optagelse af samtaler kan slås til af administratoren.
+
+### Kampagner og leads
+- Opret kampagner, og importér leadlister fra et regneark med få klik.
+- Dubletter og ugyldige numre sorteres automatisk fra.
+- Opret en kampagne til en kunde, og upload leads i samme arbejdsgang.
+- Administratoren bestemmer, hvilke kampagner og lister hver sælger har adgang til.
+
+### Møder og kundefeedback
+- Book møder direkte fra opkaldet.
+- Kunderne får deres egen partner-app med en kalender over alle møder, der er booket til dem.
+- Efter hvert møde giver kunden status (*godt møde*, *mindre godt møde* eller *ikke kvalificeret*) og kan skrive en note.
+- Sælgerne ser status på kundefeedback direkte på deres forside.
+- Påmindelser, når feedback mangler, og et samlet overblik for administratorer.
+
+### Mål, budgetter og indtjening
+- Ugentlige og månedlige mål for møder og salg pr. sælger og pr. kampagne.
+- Fremdrift vises live på hver sælgers forside.
+- Registrér salg og mersalg. Administratoren godkender indtjening med ét klik.
+- Gennemsigtigt månedligt overblik over, hvad hver sælger har tjent.
+
+### Motivation og sjov
+- **Magnora Empire:** et erhvervsspil, hvor rigtige, godkendte resultater får en virtuel virksomhed til at vokse.
+- **WhoIsTheBest:** et hurtigt spil til pauserne med en fælles rangliste for teamet.
+- Fejring i hele teamet, når nogen når en stor milepæl.
+
+### Til administratorer
+- Én forside med overblik over team, kampagner, numre, partnere, feedback og indtjening.
+- Inviter kolleger på få sekunder, og skift mellem administratorvisning og sælgervisning.
+- Send beskeder til hele teamet, en kampagne eller en enkelt liste.
+- Overblik over abonnement og forbrugte taleminutter.
+
+### Privat og sikkert
+- Hvert teams data er adskilt fra andre teams.
+- Sælgere og partnere ser kun det, der er relevant for dem.
+- Følsomme handlinger er forbeholdt administratorer og bliver logget.
 
 ---
 
-## License
+## Priser og prøveperiode
 
-See [LICENSE](LICENSE).
+Se aktuelle priser og start en gratis prøveperiode på [magnora-outbound.dk/priser](https://magnora-outbound.dk/priser).
+
+## Licens
+
+Se [LICENSE](LICENSE).
