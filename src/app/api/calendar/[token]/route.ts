@@ -60,7 +60,7 @@ export async function GET(_request: Request, route: RouteContext) {
   const host = new URL(siteUrl()).host;
   const now = icsDate(Date.now());
   const lines = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Nordcall//Kampagnekalender//DA", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Magnora Outbound//Kampagnekalender//DA", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     `X-WR-CALNAME:${icsText(`Møder · ${campaign.name}`)}`, "X-WR-TIMEZONE:Europe/Copenhagen", "REFRESH-INTERVAL;VALUE=DURATION:PT1H",
   ];
   for (const row of rows) {

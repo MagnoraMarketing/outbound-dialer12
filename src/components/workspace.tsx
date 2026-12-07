@@ -1645,7 +1645,7 @@ export function Workspace({ configured, adminEntry = false }: { configured: bool
           {adminEntry && adminAccount && <button className="button button-secondary button-wide view-switch" onClick={() => { window.location.href = "/"; }}>
             <Eye size={15} /> Se som sælger
           </button>}
-          <div className="help-card"><span className="help-icon"><CircleHelp size={16} /></span><strong>Har du brug for en hånd?</strong><span>Vi er lige her, når du har brug for os.</span><a href="mailto:hej@nordcall.dk">Skriv til support <ArrowUpRight size={13} /></a></div>
+          <div className="help-card"><span className="help-icon"><CircleHelp size={16} /></span><strong>Har du brug for en hånd?</strong><span>Vi er lige her, når du har brug for os.</span><a href="mailto:mail@magnoramarketing.dk">Skriv til support <ArrowUpRight size={13} /></a></div>
           <button className="profile-row" onClick={logout}>
             <div className="avatar">{initials(profile.full_name || user.email || "S")}</div>
             <span className="profile-copy"><strong>{profile.full_name || user.email}</strong><small>{user.email}</small></span>
