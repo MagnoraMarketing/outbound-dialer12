@@ -200,8 +200,8 @@ function describeHangup(sdkCall: TelnyxCall, answered: boolean, isAdmin: boolean
     message = "Telefonnummeret findes ikke eller er ugyldigt.";
   } else if (isAdmin) {
     message = sipCode === 403 || cause === "CALL_REJECTED"
-      ? "Telnyx afviste det udgående opkald. Tjek i Telnyx, at headset-forbindelsen (Credential Connection) har en Outbound Voice Profile, at landet er tilladt i profilen, og at det udgående nummer tilhører kontoen."
-      : "Telnyx afsluttede opkaldet, før det nåede frem.";
+      ? "Telefonien afviste det udgående opkald. Kør systemtjekket under Admin: headset-forbindelsen skal have lov til at ringe ud, landet skal være tilladt, og det udgående nummer skal tilhøre kontoen."
+      : "Telefonien afsluttede opkaldet, før det nåede frem.";
   }
   if (isAdmin && detail) message = `${message} (${detail})`;
   console.error("Call ended before it connected", { cause, sipCode, sipReason: sdkCall.sipReason });
@@ -2797,7 +2797,7 @@ function SettingsView({ user, profile, onChangePassword }: { user: User; profile
       <div className="settings-callout"><CheckCircle2 size={16} /><p>{isAdmin ? "Adgangskoder og sessioner håndteres sikkert af Supabase Auth." : "Kampagner, ringelister og telefonnummer sættes op af din administrator."} Kontakt din administrator for rolleændringer.</p></div>
     </section>
     {isAdmin ? <section className="panel settings-panel"><div className="panel-heading"><div><span className="panel-eyebrow">TELEFONI</span><h2>Opkaldsopsætning</h2></div><Phone size={16} className="heading-muted" /></div>
-      <SettingLine label="Telefoniudbyder" value="Telnyx" /><SettingLine label="Forbindelse" value="Serverkonfigureret" /><SettingLine label="Dine opkald optages" value={profile.call_recording_enabled ? "Ja" : "Nej"} />
+      <SettingLine label="Telefoni" value="Nordcall (indbygget)" /><SettingLine label="Forbindelse" value="Serverkonfigureret" /><SettingLine label="Dine opkald optages" value={profile.call_recording_enabled ? "Ja" : "Nej"} />
       <div className="settings-callout settings-warning"><CircleHelp size={16} /><p>Optagelse aktiveres kun af en administrator pr. bruger. Informér deltagerne, og afklar samtykke, formål og opbevaring før optagelse aktiveres.</p></div>
     </section> : <section className="panel settings-panel"><div className="panel-heading"><div><span className="panel-eyebrow">DINE OPKALD</span><h2>Klar til at ringe</h2></div><Headphones size={16} className="heading-muted" /></div>
       <SettingLine label="Dine opkald optages" value={profile.call_recording_enabled ? "Ja – informér kunden ved opkaldets start" : "Nej"} />
