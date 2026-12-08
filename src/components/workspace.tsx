@@ -25,6 +25,7 @@ import { PhoneNumbersView } from "@/components/phone-numbers-view";
 import { CampaignsView } from "@/components/campaigns-view";
 import { FollowUpEmailDialog } from "@/components/follow-up-email";
 import { ReadinessPanel } from "@/components/readiness-panel";
+import { CvrLeadSearch } from "@/components/cvr-lead-search";
 import { emptyLeadPick, ensureLead, LeadPicker, type LeadPick } from "@/components/lead-picker";
 import { meetingState, meetingStateLabels, type MeetingState } from "@/lib/feedback-labels";
 
@@ -2569,8 +2570,14 @@ function ImportView({ headers, rows, mapping, errors, progress, busy, campaigns,
   done: { imported: number; moved: number; skipped: number } | null; onGoToDialer: () => void;
 }) {
   const [dragging, setDragging] = useState(false);
+  const [source, setSource] = useState<"file" | "cvr">("file");
   return <div className="view">
     <div className="page-heading"><div><span className="eyebrow">DIN PIPELINE, PÅ DINE PRÆMISSER</span><h1>Importer leads</h1><p>Kom godt fra start med dine eksisterende virksomhedslister.</p></div><span className="secure-tag"><CheckCircle2 size={15} /> Sikker import</span></div>
+    <div className="games-switch import-source">
+      <button className={source === "file" ? "games-active" : ""} onClick={() => setSource("file")}><span className="upload-icon upload-icon-small"><FileSpreadsheet size={18} /></span><span><strong>Importér fil</strong><small>CSV, TXT eller Excel</small></span></button>
+      <button className={source === "cvr" ? "games-active" : ""} onClick={() => setSource("cvr")}><span className="upload-icon upload-icon-small"><Building2 size={18} /></span><span><strong>HENT LEADS FRA CVR</strong><small>Søg virksomheder og kontaktpersoner via DanskCVRAPI</small></span></button>
+    </div>
+    {source === "cvr" ? <CvrLeadSearch onGoToDialer={onGoToDialer} /> : <>
     <div className="import-steps"><div className="step-active"><span>01</span> Upload fil</div><i /><div className={headers.length ? "step-active" : ""}><span>02</span> Match kolonner</div><i /><div className={progress === 100 ? "step-active" : ""}><span>03</span> Importér</div></div>
     <div className="campaign-import panel import-campaign-first">
       <div><span className="panel-eyebrow">TRIN 1 · KAMPAGNE</span><h2>Hvilken kampagne skal leadsene på?</h2><p>Vælg en kampagne, eller opret en ny. Leadliste er valgfri: uden en liste får filen sin egen liste i kampagnen.</p></div>
@@ -2604,6 +2611,7 @@ function ImportView({ headers, rows, mapping, errors, progress, busy, campaigns,
       </div>}
     </div>
     <div className="import-hint"><span><Sparkles size={15} /></span><p><strong>Godt at vide</strong> Dine data bliver kun synlige for dig og dit team. Virksomheder, I allerede har, flyttes til den valgte kampagne og leadliste. Dubletter i selve filen springes over.</p></div>
+    </>}
   </div>;
 }
 

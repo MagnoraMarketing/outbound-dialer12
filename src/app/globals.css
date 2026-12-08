@@ -536,6 +536,56 @@ select.status-pill { max-width: 124px; padding-right: 18px; cursor: pointer; }
 .campaign-create-row .button { white-space: nowrap; }
 .campaign-import .import-assignee, .campaign-import .assignment-note { grid-column: 1 / -1; }
 .campaign-import .assignment-note { color: #8290a6; line-height: 1.5; }
+
+/* Hent leads fra CVR (src/components/cvr-lead-search.tsx) */
+.import-source { margin-bottom: 16px; }
+.import-source strong { font-size: 11px; }
+.cvr-search { display: grid; gap: 14px; }
+.cvr-mode { margin: 4px 0 14px; }
+.cvr-mode button { font-size: 9.5px; }
+.cvr-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px 14px; }
+.cvr-filters label, .cvr-filters legend { display: grid; gap: 6px; color: #67738a; font-size: 9px; font-weight: 600; }
+.cvr-filters input:not([type="checkbox"]), .cvr-filters select { min-width: 0; width: 100%; height: 34px; padding: 0 9px; border: 1px solid #e5e9f1; border-radius: 6px; color: #536078; background: white; font-size: 9px; }
+.cvr-filters fieldset { margin: 0; padding: 0; border: 0; }
+.cvr-wide { grid-column: 1 / -1; }
+.cvr-range { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cvr-signals { display: flex; flex-wrap: wrap; gap: 6px; }
+.cvr-signals label, .cvr-checks label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid #e8ebf3; border-radius: 6px; color: #5d6982; background: #fbfcff; font-size: 9px; font-weight: 500; cursor: pointer; }
+.cvr-signals input, .cvr-checks input, .cvr-contacts input { accent-color: #5268df; }
+.cvr-inline { display: inline-flex !important; grid-auto-flow: column; align-items: center; margin-top: 8px; }
+.cvr-inline select { width: auto !important; }
+.cvr-checks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cvr-checks > span { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; color: #8da094; font-size: 8.5px; }
+.cvr-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.cvr-actions-left { justify-content: flex-start; }
+.cvr-plan a { color: #4058dd; font-weight: 600; }
+.cvr-error { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cvr-caption-actions { display: inline-flex; gap: 6px; }
+.cvr-results td { height: 52px; }
+.cvr-row-blocked td { background: #fffafa; }
+.cvr-detail h3, .cvr-subheading { display: flex; align-items: center; gap: 6px; margin: 16px 0 8px; color: #45526c; font-size: 11px; }
+.cvr-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 16px; margin: 12px 0 0; }
+.cvr-facts dt { color: #a0a9b9; font-size: 8px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+.cvr-facts dd { margin: 3px 0 0; color: #4b5873; font-size: 10px; overflow-wrap: anywhere; }
+.cvr-contacts { display: grid; gap: 5px; margin: 0 0 12px; padding: 0; list-style: none; }
+.cvr-contacts label { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #edf0f5; border-radius: 7px; color: #6b768c; font-size: 9.5px; cursor: pointer; }
+.cvr-contacts strong { color: #3f4c66; }
+.cvr-assign h2 { font-size: 15px; }
+.cvr-summary { display: grid; gap: 10px; }
+.cvr-stats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.cvr-stats > div { display: grid; gap: 3px; padding: 10px; border: 1px solid #e9edf5; border-radius: 8px; background: white; }
+.cvr-stats strong { color: #2f3c58; font-family: var(--font-display); font-size: 17px; }
+.cvr-stats span { color: #8a95a9; font-size: 8.5px; }
+.cvr-stats .cvr-stat-ready { border-color: #cfeadf; background: #f3fbf7; }
+.cvr-stats .cvr-stat-ready strong { color: #19a57c; }
+@media (max-width: 930px) {
+  .cvr-filters, .cvr-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cvr-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .cvr-filters, .cvr-facts, .cvr-stats { grid-template-columns: 1fr 1fr; }
+  .import-source { grid-template-columns: 1fr; }
+}
 .campaign-selectors { display: grid; grid-template-columns: minmax(170px, 1fr) minmax(170px, 1fr) 2fr; align-items: end; gap: 12px; padding: 12px 15px; margin-bottom: 14px; }
 .campaign-selectors label { display: grid; gap: 5px; color: #78849a; font-size: 9px; font-weight: 600; }
 .campaign-selectors select { height: 34px; padding: 0 9px; border: 1px solid #e5e9f1; border-radius: 6px; color: #536078; background: white; font-size: 9px; }
