@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     }
   } catch (error) {
     if (!details.length) return cvrErrorResponse(error);
-    const message = error instanceof CvrApiError ? error.message : "Forespørgslen til DanskCVRAPI fejlede.";
+    const message = error instanceof CvrApiError ? error.message : "Forespørgslen til leaddatabasen fejlede.";
     return NextResponse.json({ details, failed, usage, warning: `Kun ${details.length} af ${cvrs.length} virksomheder blev hentet. ${message}` });
   }
   return NextResponse.json({ details, failed, usage });

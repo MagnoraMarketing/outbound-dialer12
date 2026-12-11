@@ -37,22 +37,23 @@ function remember(key: string, value: unknown) {
   cache.set(key, { at: Date.now(), value });
 }
 
+// Messages shown to users. They never name the data supplier.
 const friendly: Record<string, string> = {
-  PLAN_UPGRADE_REQUIRED: "Denne søgning kræver DanskCVRAPI Pro. Opgradér planen i DanskCVRAPI's dashboard, eller brug navne-/CVR-søgning.",
-  MONTHLY_LIMIT_EXCEEDED: "Kvoten for DanskCVRAPI er brugt op for denne periode.",
-  RATE_LIMIT_EXCEEDED: "DanskCVRAPI får for mange forespørgsler lige nu. Prøv igen om lidt.",
-  INVALID_API_KEY: "API-nøglen til DanskCVRAPI er ugyldig.",
-  MISSING_API_KEY: "API-nøglen til DanskCVRAPI mangler på serveren.",
+  PLAN_UPGRADE_REQUIRED: "Søgning efter branche, område og signaler er ikke aktiveret i leaddatabasen endnu. Brug søgning på navn eller CVR-nummer.",
+  MONTHLY_LIMIT_EXCEEDED: "Leaddatabasens kapacitet er brugt op for denne måned.",
+  RATE_LIMIT_EXCEEDED: "Leaddatabasen får for mange forespørgsler lige nu. Prøv igen om lidt.",
+  INVALID_API_KEY: "Leaddatabasen er ikke sat korrekt op på serveren.",
+  MISSING_API_KEY: "Leaddatabasen er ikke sat op på serveren.",
   DATA_WITHHELD: "Data om virksomheden udleveres ikke af databeskyttelseshensyn.",
   NOT_FOUND: "Virksomheden blev ikke fundet.",
-  MAINTENANCE: "DanskCVRAPI er under vedligeholdelse. Prøv igen senere.",
-  SERVER_ERROR: "DanskCVRAPI svarede med en fejl. Prøv igen.",
+  MAINTENANCE: "Leaddatabasen er under vedligeholdelse. Prøv igen senere.",
+  SERVER_ERROR: "Leaddatabasen svarede med en fejl. Prøv igen.",
 };
 
 export async function cvrGet<T>(path: string, params: Record<string, string | number | boolean | undefined> = {}, ttl = true)
   : Promise<{ data: T; usage: CvrUsage }> {
   const key = process.env.DANSKCVRAPI_KEY;
-  if (!key) throw new CvrApiError("DanskCVRAPI er ikke sat op: miljøvariablen DANSKCVRAPI_KEY mangler.", 503, "NOT_CONFIGURED");
+  if (!key) throw new CvrApiError("Leaddatabasen er ikke sat op: miljøvariablen DANSKCVRAPI_KEY mangler.", 503, "NOT_CONFIGURED");
   const query = new URLSearchParams();
   for (const [name, value] of Object.entries(params)) {
     if (value === undefined || value === "" || value === null) continue;
@@ -71,7 +72,7 @@ export async function cvrGet<T>(path: string, params: Record<string, string | nu
       signal: AbortSignal.timeout(20_000),
     });
   } catch {
-    throw new CvrApiError("DanskCVRAPI kunne ikke nås. Prøv igen.", 502, "NETWORK");
+    throw new CvrApiError("Leaddatabasen kunne ikke nås. Prøv igen.", 502, "NETWORK");
   }
   const num = (name: string) => { const value = response.headers.get(name); return value === null ? null : Number(value); };
   const usage: CvrUsage = { used: num("x-quota-used"), cap: num("x-quota-cap"), rateRemaining: num("x-ratelimit-remaining") };
@@ -79,11 +80,56 @@ export async function cvrGet<T>(path: string, params: Record<string, string | nu
   if (!response.ok) {
     const code: string = body?.error?.code ?? "SERVER_ERROR";
     const retry = num("retry-after") ?? undefined;
-    throw new CvrApiError(friendly[code] ?? body?.error?.message ?? "DanskCVRAPI svarede med en fejl.", response.status, code, retry);
+    if (!friendly[code]) console.error("CVR data request failed", code, body?.error?.message);
+    throw new CvrApiError(friendly[code] ?? "Leaddatabasen svarede med en fejl.", response.status, code, retry);
   }
   const result = { data: body as T, usage };
   if (ttl) remember(url, result);
   return result;
+}
+
+/* ---------- Segment search parameters ---------- */
+
+// Parameters forwarded to /v1/leads/search, as the API documents them.
+export const leadParams = [
+  "q", "industry", "municipality", "region", "zipcode", "company_type", "employees_min", "employees_max",
+  "revenue_min", "revenue_max", "founded_after", "founded_before", "has_phone", "has_email", "has_website",
+  "signals", "signal_days",
+] as const;
+export const signalTypes = new Set([
+  "new_executive", "executive_left", "new_board_member", "new_owner", "address_change", "industry_change", "name_change",
+  "newly_founded", "new_financial_statement", "revenue_growth", "gross_profit_growth", "employee_growth",
+  "employee_decline", "new_production_unit", "auditor_change", "public_contract_won",
+]);
+export type SegmentFilters = Partial<Record<(typeof leadParams)[number], string>>;
+
+/** Cleans segment filters from the browser. Unknown keys and values are dropped. */
+export function cleanSegmentFilters(get: (name: string) => unknown): SegmentFilters {
+  const out: SegmentFilters = {};
+  for (const name of leadParams) {
+    const raw = get(name);
+    const value = typeof raw === "boolean" ? String(raw) : typeof raw === "string" ? raw.trim() : typeof raw === "number" ? String(raw) : "";
+    if (!value) continue;
+    if (name === "signals") {
+      const list = value.split(",").filter((s) => signalTypes.has(s));
+      if (list.length) out.signals = list.join(",");
+    } else if (name === "signal_days") {
+      if (value === "30" || value === "90") out.signal_days = value;
+    } else if (name.startsWith("has_")) {
+      if (value === "true") out[name] = "true";
+    } else {
+      out[name] = value.slice(0, 200);
+    }
+  }
+  if (!out.signals) delete out.signal_days;
+  return out;
+}
+
+/** Query for /v1/leads/search: active companies that may be contacted for marketing. */
+export function segmentQuery(filters: SegmentFilters) {
+  const params: Record<string, string | number | boolean> = { include_ad_protected: false, include_distressed: false };
+  for (const [name, value] of Object.entries(filters)) if (value) params[name] = name.startsWith("has_") ? value === "true" : value;
+  return params;
 }
 
 /* ---------- Normalised shapes used by the admin UI ---------- */

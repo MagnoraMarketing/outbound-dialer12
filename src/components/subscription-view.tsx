@@ -1,13 +1,13 @@
 "use client";
 
-import { CreditCard, ExternalLink, Timer } from "lucide-react";
+import { CreditCard, ExternalLink, ShoppingCart, Timer } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type Subscription = {
   plan: string; label: string; status: string; included_minutes: number; trial_ends_at: string | null;
   current_period_start: string; current_period_end: string | null;
 };
-type Data = { subscription: Subscription | null; usage: { used_minutes: number; period_start: string; calls: number }; manage_url: string };
+type Data = { leads?: { month: string; orders: number; leads: number; amount: number }; subscription: Subscription | null; usage: { used_minutes: number; period_start: string; calls: number }; manage_url: string };
 
 const STATUS_LABELS: Record<string, string> = {
   trialing: "Prøveperiode", active: "Aktiv", past_due: "Betaling mangler", canceled: "Opsagt", expired: "Udløbet",
@@ -59,6 +59,11 @@ export function SubscriptionView() {
         <p className="fb-muted">{data.usage.calls.toLocaleString("da-DK")} opkald siden {date(data.usage.period_start)}. Hvert opkald tælles i påbegyndte minutter.</p>
         {over && <p className="fb-muted">Pakkens minutter er brugt. Teamet kan stadig ringe – overvej den større pakke.</p>}
       </section>
+      {data.leads && <section className="panel sub-card">
+        <span className="panel-eyebrow">KØBTE LEADS</span>
+        <h2><ShoppingCart size={18} /> {data.leads.leads.toLocaleString("da-DK")} leads · {data.leads.amount.toLocaleString("da-DK", { style: "currency", currency: "DKK" })}</h2>
+        <p className="fb-muted">{data.leads.orders} køb i {new Date(data.leads.month).toLocaleDateString("da-DK", { month: "long", year: "numeric" })}, ekskl. moms. 2 kr. pr. lead, 1,50 kr. fra 1.000 og 1 kr. fra 2.000 leads om måneden. Køb leads under Importer leads.</p>
+      </section>}
     </div>}
   </div>;
 }

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { apiError } from "@/lib/http";
 import { requireAdmin } from "@/lib/admin-context";
+import { billingMonth } from "@/lib/lead-pricing";
 
 const PLAN_LABELS: Record<string, string> = {
   trial: "Gratis prøve", minutes_1000: "Freelance Starter", minutes_2000: "Freelance Professional", internal: "Intern",
@@ -32,7 +33,16 @@ export async function GET() {
   }
   // Each call is billed in started minutes.
   const usedMinutes = (calls ?? []).reduce((sum, call) => sum + Math.ceil(Math.max(0, call.duration_seconds ?? 0) / 60), 0);
+  // Bought leads this calendar month (test orders are never billed). Missing table = not migrated yet: show nothing.
+  const { data: orders } = await admin.from("lead_orders").select("delivered, total_price")
+    .eq("team_id", teamId).eq("status", "completed").eq("demo", false).eq("billing_month", billingMonth());
+  const leads = {
+    month: billingMonth(), orders: (orders ?? []).length,
+    leads: (orders ?? []).reduce((sum, o) => sum + (o.delivered ?? 0), 0),
+    amount: (orders ?? []).reduce((sum, o) => sum + Number(o.total_price ?? 0), 0),
+  };
   return NextResponse.json({
+    leads,
     subscription: subscription ? { ...subscription, label: PLAN_LABELS[subscription.plan] ?? subscription.plan } : null,
     usage: { used_minutes: usedMinutes, period_start: periodStart, calls: (calls ?? []).length },
     manage_url: AIBOOKING_URL,

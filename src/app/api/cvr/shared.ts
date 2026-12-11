@@ -15,6 +15,6 @@ export function cvrErrorResponse(error: unknown) {
     return NextResponse.json({ error: error.message, code: error.code, retry_after: error.retryAfter ?? null },
       { status: error.status >= 400 && error.status < 600 ? error.status : 502 });
   }
-  console.error("DanskCVRAPI request failed", error);
-  return apiError("Forespørgslen til DanskCVRAPI fejlede.", 502);
+  console.error("CVR data request failed", error);
+  return apiError("Forespørgslen til leaddatabasen fejlede.", 502);
 }
