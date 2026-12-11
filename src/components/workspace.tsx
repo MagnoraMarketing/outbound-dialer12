@@ -9,7 +9,7 @@ import {
   CalendarClock, CalendarDays, Check, CheckCircle2, ChevronDown, ClipboardCheck, Gamepad2, PhoneForwarded, Handshake, BadgeCheck, ChevronLeft, ChevronRight,
   CircleHelp, Clock3, FileSpreadsheet, Filter, Headphones, LayoutDashboard, LogOut, Mail, Menu,
   MessageSquareText, MoreHorizontal, Phone, PhoneCall, Plus, Search, Settings2, SlidersHorizontal, Sparkles,
-  CreditCard, Crown, Eye, Megaphone, Target, Timer, ShoppingCart, Trash2, Users, X,
+  CreditCard, Crown, Eye, Megaphone, Target, Timer, Send, ShoppingCart, Trash2, Users, X,
 } from "lucide-react";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -27,6 +27,7 @@ import { FollowUpEmailDialog } from "@/components/follow-up-email";
 import { ReadinessPanel } from "@/components/readiness-panel";
 import { CvrLeadSearch } from "@/components/cvr-lead-search";
 import { LeadPurchase } from "@/components/lead-purchase";
+import { LinkedInAgents } from "@/components/linkedin-agents";
 import { emptyLeadPick, ensureLead, LeadPicker, type LeadPick } from "@/components/lead-picker";
 import { meetingState, meetingStateLabels, type MeetingState } from "@/lib/feedback-labels";
 
@@ -97,7 +98,7 @@ type AdminOverview = {
   totals: { calls: number; connected: number; meetings: number; talk_time: number; users: number };
   campaigns: { id: string; name: string; calls: number; connected: number; meetings: number; talk_time: number }[];
 };
-type Page = "subscription" | "campaigns" | "dashboard" | "budget" | "leads" | "dialer" | "dialpad" | "callbacks" | "meetings" | "history" | "import" | "team" | "partners" | "feedback" | "earnings" | "numbers" | "game" | "messages" | "settings";
+type Page = "linkedin" | "subscription" | "campaigns" | "dashboard" | "budget" | "leads" | "dialer" | "dialpad" | "callbacks" | "meetings" | "history" | "import" | "team" | "partners" | "feedback" | "earnings" | "numbers" | "game" | "messages" | "settings";
 type CsvField = "company_name" | "cvr" | "contact_person" | "phone" | "email" | "website" | "address" | "city" | "industry" | "employee_count" | "notes";
 type CsvRow = Record<string, string>;
 
@@ -120,6 +121,7 @@ const navGroups: { label: string; items: { id: Page; title: string; icon: typeof
   { label: "DATA", items: [
     { id: "history", title: "Opkaldshistorik", icon: Activity },
     { id: "import", title: "Importer leads", icon: FileSpreadsheet },
+    { id: "linkedin", title: "LinkedIn Outreach", icon: Send },
   ] },
   { label: "SAMARBEJDE", items: [
     { id: "messages", title: "Beskeder", icon: MessageSquareText },
@@ -1605,7 +1607,7 @@ export function Workspace({ configured, adminEntry = false }: { configured: bool
   const pageTitle: Record<Page, string> = {
     dashboard: "Overblik", budget: "Budget", leads: "Virksomheder", dialer: "Opkald", dialpad: "Dialpad", callbacks: "Callbacks",
     meetings: "Møder", history: "Opkaldshistorik", import: "Importer leads", team: "Dit team", campaigns: "Kampagner", partners: "Samarbejdspartnere", feedback: "Mødefeedback", earnings: "Godkend indtjening", numbers: "Telefonnumre", game: "Spil", subscription: "Abonnement",
-    messages: "Beskeder", settings: "Indstillinger",
+    messages: "Beskeder", settings: "Indstillinger", linkedin: "LinkedIn Outreach",
   };
   const unreadMessages = teamMessages.filter((message) =>
     message.recipient_user_id === user.id && !message.read_at,
@@ -1630,7 +1632,7 @@ export function Workspace({ configured, adminEntry = false }: { configured: bool
               && (item.id !== "leads" || profile.role !== "salesperson")
               && (item.id !== "team" || profile.role === "admin")
               && (item.id !== "dialpad" || profile.role === "admin" || profile.can_dial_manual !== false)
-              && (!["campaigns", "partners", "feedback", "earnings", "numbers", "subscription"].includes(item.id) || profile.role === "admin"));
+              && (!["campaigns", "partners", "feedback", "earnings", "numbers", "subscription", "linkedin"].includes(item.id) || profile.role === "admin"));
             return items.length ? <div className="nav-group" key={group.label}>
             <span className="nav-label">{group.label}</span>
             {items.map(({ id, title, icon: Icon }) => (
@@ -1795,6 +1797,7 @@ export function Workspace({ configured, adminEntry = false }: { configured: bool
           {page === "numbers" && profile.role === "admin" && <PhoneNumbersView />}
           {page === "game" && <GamesHub />}
           {page === "subscription" && profile.role === "admin" && <SubscriptionView />}
+          {page === "linkedin" && profile.role === "admin" && <LinkedInAgents />}
           {page === "settings" && <SettingsView user={user} profile={profile} onChangePassword={async (password) => {
             if (!supabase) throw new Error("Login er ikke konfigureret.");
             const { error: passwordError } = await supabase.auth.updateUser({ password });

@@ -1,13 +1,13 @@
 "use client";
 
-import { CreditCard, ExternalLink, ShoppingCart, Timer } from "lucide-react";
+import { CreditCard, ExternalLink, Send, ShoppingCart, Timer } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type Subscription = {
   plan: string; label: string; status: string; included_minutes: number; trial_ends_at: string | null;
   current_period_start: string; current_period_end: string | null;
 };
-type Data = { leads?: { month: string; orders: number; leads: number; amount: number }; subscription: Subscription | null; usage: { used_minutes: number; period_start: string; calls: number }; manage_url: string };
+type Data = { linkedin?: { price: number; agents: number; billed: number }; leads?: { month: string; orders: number; leads: number; amount: number }; subscription: Subscription | null; usage: { used_minutes: number; period_start: string; calls: number }; manage_url: string };
 
 const STATUS_LABELS: Record<string, string> = {
   trialing: "Prøveperiode", active: "Aktiv", past_due: "Betaling mangler", canceled: "Opsagt", expired: "Udløbet",
@@ -63,6 +63,11 @@ export function SubscriptionView() {
         <span className="panel-eyebrow">KØBTE LEADS</span>
         <h2><ShoppingCart size={18} /> {data.leads.leads.toLocaleString("da-DK")} leads · {data.leads.amount.toLocaleString("da-DK", { style: "currency", currency: "DKK" })}</h2>
         <p className="fb-muted">{data.leads.orders} køb i {new Date(data.leads.month).toLocaleDateString("da-DK", { month: "long", year: "numeric" })}, ekskl. moms. 2 kr. pr. lead, 1,50 kr. fra 1.000 og 1 kr. fra 2.000 leads om måneden. Køb leads under Importer leads.</p>
+      </section>}
+      {data.linkedin && <section className="panel sub-card">
+        <span className="panel-eyebrow">TILKØB · LINKEDIN OUTREACH</span>
+        <h2><Send size={18} /> {data.linkedin.agents} {data.linkedin.agents === 1 ? "agent" : "agenter"} · {(data.linkedin.billed * data.linkedin.price).toLocaleString("da-DK", { style: "currency", currency: "DKK" })}/md.</h2>
+        <p className="fb-muted">{data.linkedin.price} kr./md. pr. agent ekskl. moms. {data.linkedin.agents > data.linkedin.billed ? `${data.linkedin.agents - data.linkedin.billed} kører i testtilstand og faktureres ikke. ` : ""}Sæt agenter op under LinkedIn Outreach.</p>
       </section>}
     </div>}
   </div>;

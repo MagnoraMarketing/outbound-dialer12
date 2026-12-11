@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { apiError } from "@/lib/http";
 import { requireAdmin } from "@/lib/admin-context";
 import { billingMonth } from "@/lib/lead-pricing";
+import { AGENT_PRICE } from "@/lib/linkedin-agents";
 
 const PLAN_LABELS: Record<string, string> = {
   trial: "Gratis prøve", minutes_1000: "Freelance Starter", minutes_2000: "Freelance Professional", internal: "Intern",
@@ -41,8 +42,14 @@ export async function GET() {
     leads: (orders ?? []).reduce((sum, o) => sum + (o.delivered ?? 0), 0),
     amount: (orders ?? []).reduce((sum, o) => sum + Number(o.total_price ?? 0), 0),
   };
+  // LinkedIn Outreach agents (add-on). Test agents are not billed.
+  const { data: agents } = await admin.from("linkedin_agents").select("mode").eq("team_id", teamId);
+  const linkedin = {
+    price: AGENT_PRICE, agents: (agents ?? []).length,
+    billed: (agents ?? []).filter((a) => a.mode === "live").length,
+  };
   return NextResponse.json({
-    leads,
+    leads, linkedin,
     subscription: subscription ? { ...subscription, label: PLAN_LABELS[subscription.plan] ?? subscription.plan } : null,
     usage: { used_minutes: usedMinutes, period_start: periodStart, calls: (calls ?? []).length },
     manage_url: AIBOOKING_URL,
