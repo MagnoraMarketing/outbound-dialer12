@@ -27,6 +27,7 @@ Udviklet af [magnoramarketing.dk](https://magnoramarketing.dk) · Læs mere og p
 ### Kampagner og leads
 - Opret kampagner, og importér leadlister fra et regneark med få klik.
 - Dubletter og ugyldige numre sorteres automatisk fra.
+- Køb segmenterede leads direkte ind i en kampagne med kontaktperson i den ønskede rolle (direktør, ejer, CFO, HR m.fl.). Mindst 100 ad gangen: 2 kr. pr. lead, 1,50 kr. fra 1.000 og 1 kr. fra 2.000 leads om måneden. Testkøb med fiktive leads faktureres ikke.
 - Opret en kampagne til en kunde, og upload leads i samme arbejdsgang.
 - Administratoren bestemmer, hvilke kampagner og lister hver sælger har adgang til.
 

@@ -1513,3 +1513,21 @@ select.status-pill { max-width: 124px; padding-right: 18px; cursor: pointer; }
   .budget-admin-actions .button { width: 100%; }
   .budget-record-controls .button { flex: 1; }
 }
+
+/* Køb leads */
+.spin { animation: spin 1s linear infinite; }
+.lead-buy { display: grid; gap: 14px; }
+.lead-buy h2 { margin: 4px 0 6px; font-size: 15px; }
+.lead-buy p { color: #6b768c; font-size: 10px; }
+.lead-buy-tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.lead-buy-tiers > div, .lead-buy-quote > div { display: grid; gap: 3px; padding: 10px; border: 1px solid #e9edf5; border-radius: 8px; background: white; }
+.lead-buy-tiers strong, .lead-buy-quote strong { color: #2f3c58; font-family: var(--font-display); font-size: 17px; }
+.lead-buy-tiers span, .lead-buy-quote span { color: #8a95a9; font-size: 8.5px; }
+.lead-buy-quote { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0 10px; }
+.lead-buy-quote p { grid-column: 1 / -1; margin: 0; }
+.lead-buy-demo { margin-top: 12px; }
+.lead-buy-chosen { border-color: #5268df !important; color: #4058dd !important; }
+.lead-buy-bar { height: 8px; margin: 10px 0; border-radius: 99px; background: #eef1f7; overflow: hidden; }
+.lead-buy-bar i { display: block; height: 100%; border-radius: inherit; background: #5268df; transition: width .4s; }
+.lead-buy .cvr-signals b { color: #4058dd; }
+@media (max-width: 760px) { .lead-buy-tiers, .lead-buy-quote { grid-template-columns: 1fr 1fr; } }

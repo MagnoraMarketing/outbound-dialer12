@@ -57,7 +57,7 @@ export async function POST(request: Request) {
   const statuses: { cvr: string; name: string; status: RowStatus; flags: string[] }[] = [];
   for (const [index, raw] of (body.rows as unknown[]).entries()) {
     const item = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
-    // The signature covers the values the server got from DanskCVRAPI, so only that data is accepted.
+    // The signature covers the values the server got from the CVR data, so only that data is accepted.
     const company = companyFromClient(item.company);
     if (!verifyCompany(company, item.sig)) {
       statuses.push({ cvr: String(company.cvr), name: String(company.name), status: "invalid", flags: [] });
@@ -148,7 +148,7 @@ export async function POST(request: Request) {
     city: [company.zipcode, company.city].filter(Boolean).join(" ") || null,
     industry: company.industry,
     employee_count: company.employees,
-    notes: [`Hentet fra CVR (DanskCVRAPI) ${today}.`, contactName ? `Kontaktperson: ${contactName}${contactRole ? ` – ${contactRole}` : ""}.` : ""]
+    notes: [`Hentet fra CVR ${today}.`, contactName ? `Kontaktperson: ${contactName}${contactRole ? ` – ${contactRole}` : ""}.` : ""]
       .filter(Boolean).join(" "),
   }));
   let imported = 0;
@@ -166,7 +166,7 @@ export async function POST(request: Request) {
     }
   }
   await writeAudit(context, "imported", "lead", null, {
-    source: "danskcvrapi", campaign_id: campaign.id, lead_list_id: leadListId, assigned_user_id: assignedUserId,
+    source: "cvr", campaign_id: campaign.id, lead_list_id: leadListId, assigned_user_id: assignedUserId,
     imported, skipped: statuses.length - imported, failed: failedRows.length,
   });
   return NextResponse.json({ dry_run: false, summary: { ...summary, imported, failed: failedRows.length }, rows: statuses, failed: failedRows, warnings });

@@ -1,6 +1,6 @@
 "use client";
 
-// "Hent leads fra CVR": an extra source in the admin's existing "Importer leads" page. Searches DanskCVRAPI through
+// "Hent leads fra CVR": an extra source in the admin's existing "Importer leads" page. Searches the CVR data through
 // the app's own /api/cvr routes (the key stays on the server) and creates the chosen companies as ordinary leads in
 // an existing campaign.
 import { useEffect, useMemo, useState } from "react";
@@ -214,12 +214,12 @@ export function CvrLeadSearch({ onGoToDialer }: { onGoToDialer: () => void }) {
   const viewed: (Row & { contacts?: Contact[] }) | null | undefined = viewing ? details.get(viewing) ?? selected.get(viewing) ?? rows.find((r) => r.company.cvr === viewing) : null;
 
   if (usage && !usage.configured) {
-    return <div className="panel import-panel"><div className="empty-inline"><span className="empty-icon"><ShieldAlert size={16} /></span><strong>DanskCVRAPI er ikke sat op</strong><p>Serveren mangler miljøvariablen DANSKCVRAPI_KEY. Når den er sat, kan du hente leads fra CVR her.</p></div></div>;
+    return <div className="panel import-panel"><div className="empty-inline"><span className="empty-icon"><ShieldAlert size={16} /></span><strong>Leaddatabasen er ikke sat op</strong><p>Serveren mangler miljøvariablen DANSKCVRAPI_KEY. Når den er sat, kan du hente leads fra CVR her.</p></div></div>;
   }
 
   return <div className="cvr-search">
     <div className="panel import-panel">
-      <div className="mapping-header"><div><h2>Find virksomheder i CVR</h2><p>Data hentes fra DanskCVRAPI. Reklamebeskyttede virksomheder udelukkes fra import.</p></div>
+      <div className="mapping-header"><div><h2>Find virksomheder i CVR</h2><p>Data hentes fra CVR. Reklamebeskyttede virksomheder udelukkes fra import.</p></div>
         {usage?.configured && <span className="match-count" title={usage.period_end ? `Perioden slutter ${new Date(usage.period_end).toLocaleDateString("da-DK")}` : undefined}>
           {usage.plan ? `${usage.plan.toUpperCase()} · ` : ""}{fmt(usage.used)} / {fmt(usage.included)} opslag brugt</span>}</div>
       <div className="filter-tabs cvr-mode">
@@ -249,7 +249,7 @@ export function CvrLeadSearch({ onGoToDialer }: { onGoToDialer: () => void }) {
         <div className="cvr-wide cvr-actions"><button type="button" className="text-button" onClick={() => setFilters(emptyFilters)}>Nulstil filtre</button>
           <button className="button button-primary" disabled={busy === "search" || (mode === "name" && filters.q.trim().length < 2)}><Search size={15} /> {busy === "search" ? "Søger …" : "Søg"}</button></div>
       </form>
-      {planNeeded && <div className="import-errors cvr-plan"><strong>Kræver DanskCVRAPI Pro</strong><span>Søgning efter branche, område og signaler er en Pro-funktion hos DanskCVRAPI. Opgradér under <a href="https://danskcvrapi.dk/dashboard/fakturering" target="_blank" rel="noreferrer">Fakturering i DanskCVRAPI</a>, eller brug søgning på navn eller CVR-nummer, som virker på jeres nuværende plan.</span></div>}
+      {planNeeded && <div className="import-errors cvr-plan"><strong>Ikke aktiveret endnu</strong><span>Søgning efter branche, område og signaler er ikke aktiveret i leaddatabasen endnu. Brug søgning på navn eller CVR-nummer, eller prøv et testkøb under Køb leads.</span></div>}
       {error && !planNeeded && <p className="form-error cvr-error">{error}</p>}
       {notice && <p className="form-success cvr-error">{notice} <button className="text-button" onClick={() => setNotice("")}><X size={12} /></button></p>}
     </div>

@@ -1,19 +1,7 @@
 import { NextResponse } from "next/server";
 import { apiError } from "@/lib/http";
-import { cvrGet, normaliseCompany, signCompany } from "@/lib/danskcvr";
+import { cleanSegmentFilters, cvrGet, normaliseCompany, segmentQuery, signCompany } from "@/lib/danskcvr";
 import { cvrErrorResponse, requireAdmin } from "../shared";
-
-// Parameters forwarded to /v1/leads/search exactly as DanskCVRAPI documents them.
-const leadParams = [
-  "q", "industry", "municipality", "region", "zipcode", "company_type", "employees_min", "employees_max",
-  "revenue_min", "revenue_max", "founded_after", "founded_before", "has_phone", "has_email", "has_website",
-  "signals", "signal_days",
-] as const;
-const signalTypes = new Set([
-  "new_executive", "executive_left", "new_board_member", "new_owner", "address_change", "industry_change", "name_change",
-  "newly_founded", "new_financial_statement", "revenue_growth", "gross_profit_growth", "employee_growth",
-  "employee_decline", "new_production_unit", "auditor_change", "public_contract_won",
-]);
 
 type Envelope = { results?: Record<string, unknown>[]; next_cursor?: string | null; has_more?: boolean; total?: number | null; meta?: { billed_calls?: number } };
 
@@ -35,21 +23,7 @@ export async function GET(request: Request) {
       const nextOffset = offset + results.length;
       envelope.next_cursor = results.length === limit && nextOffset < 200 ? String(nextOffset) : null;
     } else {
-      const params: Record<string, string | number | boolean> = { limit, include_ad_protected: false, include_distressed: false };
-      for (const name of leadParams) {
-        const value = (url.searchParams.get(name) ?? "").trim();
-        if (!value) continue;
-        if (name === "signals") {
-          const list = value.split(",").filter((s) => signalTypes.has(s));
-          if (list.length) params.signals = list.join(",");
-        } else if (name === "signal_days") {
-          if (value === "30" || value === "90") params.signal_days = value;
-        } else if (name.startsWith("has_")) {
-          if (value === "true") params[name] = true;
-        } else {
-          params[name] = value.slice(0, 200);
-        }
-      }
+      const params: Record<string, string | number | boolean> = { ...segmentQuery(cleanSegmentFilters((name) => url.searchParams.get(name))), limit };
       const cursor = url.searchParams.get("cursor");
       if (cursor) params.cursor = cursor.slice(0, 500);
       ({ data: envelope, usage } = await cvrGet<Envelope>("/leads/search", params));
